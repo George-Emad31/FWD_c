@@ -11,6 +11,7 @@ typedef struct
     uint8_t cardHolderName[30];
     uint8_t primaryAccountNumber[20];
     uint8_t cardExpirationDate[6];
+    float transactionAmount;
 }ST_cardData_t;
 
    /* Error typedef declaration */

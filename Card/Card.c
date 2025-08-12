@@ -69,7 +69,21 @@ E_CardError_t isCardExpired(ST_cardData_t* cardData)
 }
 E_CardError_t getTransactionAmount(ST_cardData_t* cardData)
 {
+    uint8_t err = 0;
+    float amount = 0.0;
 
+    printf("Please enter the transaction amount:\n");
+    scanf("%f", &amount);
+
+    if (amount <= 0) {
+        printf("Invalid transaction amount. Amount must be greater than zero.\n");
+        err = WRONG_AMOUNT;
+    } else {
+        cardData->transactionAmount = amount;
+        printf("Transaction amount is: %.2f\n", cardData->transactionAmount);
+        err = CARD_OK;
+    }
+    return err;
 }
 E_CardError_t isBelowMaxAmount(ST_cardData_t* cardData)
 {
