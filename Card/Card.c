@@ -95,7 +95,12 @@ E_CardError_t setMaxAmount(ST_cardData_t* cardData)
 }
 E_CardError_t getCardPAN(ST_cardData_t* cardData)
 {
-
+printf("------->Please enter your Primary Account Number\n");
+	fflush(stdin); fflush(stdout);
+	gets(cardData->primaryAccountNumber);
+	if (strlen(cardData->primaryAccountNumber) > 19 || strlen(cardData->primaryAccountNumber) < 16 || cardData->primaryAccountNumber == NULL)
+		return WRONG_PAN;
+	return CARD_OK;
     
 }
 
