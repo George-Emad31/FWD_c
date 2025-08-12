@@ -85,14 +85,6 @@ E_CardError_t getTransactionAmount(ST_cardData_t* cardData)
     }
     return err;
 }
-E_CardError_t isBelowMaxAmount(ST_cardData_t* cardData)
-{
-   
-}
-E_CardError_t setMaxAmount(ST_cardData_t* cardData)
-{
-
-}
 E_CardError_t getCardPAN(ST_cardData_t* cardData)
 {
 printf("------->Please enter your Primary Account Number\n");
